@@ -1,0 +1,58 @@
+name: Sync career stats
+
+on:
+  schedule:
+    # Four checks per day. The API/page may update after a session; this keeps
+    # the site within a few hours without hammering either source.
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: max-verstappen-stats-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync stats and verify build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync stats.json
+        run: npm run sync:stats
+
+      - name: Verify production build
+        run: npm run build
+
+      - name: Commit and push when stats changed
+        run: |
+          if git diff --quiet -- src/data/stats.json; then
+            echo "No stats changes. Nothing to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/stats.json
+          git commit -m "chore(data): auto-sync career stats"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+          # If the repository is connected to Vercel / Netlify / GitHub Pages,
+          # this push triggers the normal deployment pipeline.

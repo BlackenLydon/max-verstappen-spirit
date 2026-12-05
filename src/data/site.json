@@ -1,0 +1,109 @@
+{
+  "name": "Max Verstappen Spirit",
+  "nameZh": "维斯塔潘精神图鉴",
+  "number": "33 / 1",
+  "github": "https://github.com/BlackenLydon/max-verstappen-spirit",
+  "contributing": "https://github.com/BlackenLydon/max-verstappen-spirit/blob/main/CONTRIBUTING.md",
+  "nav": [
+    {
+      "id": "telemetry",
+      "label": "生涯遥测",
+      "labelEn": "TELEMETRY"
+    },
+    {
+      "id": "iconic-drives",
+      "label": "经典战役",
+      "labelEn": "ICONIC DRIVES"
+    },
+    {
+      "id": "mentality",
+      "label": "心态墙",
+      "labelEn": "MENTALITY"
+    },
+    {
+      "id": "pit-wall",
+      "label": "共建",
+      "labelEn": "PIT WALL"
+    }
+  ],
+  "hero": {
+    "eyebrow": "DRIVER DATA / OPEN-SOURCE FAN ARCHIVE",
+    "kicker": "四届 F1 世界冠军 · 荷兰",
+    "lede": "这不是一份成绩清单，而是一套可以拆下来带走的方法：把注意力留给下一圈，把压力变成动作，把胜利放回生活之后。",
+    "primaryCta": "读取经典战役",
+    "secondaryCta": "进入心态墙",
+    "liveLabel": "LIVE TELEMETRY",
+    "driverCode": "033",
+    "portraitLabel": "FIG. 01 / DRIVER 033",
+    "portraitMeta": "2024 荷兰大奖赛 · 领奖台",
+    "portraitCredit": "摄影：Steffen Prößdorf / CC BY-SA 4.0",
+    "scrollLabel": "SCROLL TO DECODE"
+  },
+  "sections": {
+    "telemetry": {
+      "index": "01",
+      "label": "CAREER TELEMETRY",
+      "title": "生涯遥测",
+      "titleEn": "THE NUMBERS",
+      "description": "数字不会替你感受压力，但它们记录了一个人如何把压力变成结果。数据由 GitHub Actions 自动同步，并保留可审查的 src/data/stats.json。"
+    },
+    "races": {
+      "index": "02",
+      "label": "ICONIC DRIVES",
+      "title": "经典战役",
+      "titleEn": "ICONIC DRIVES",
+      "description": "三场比赛，三种完全不同的困境。发车位与完赛位之间，藏着比结果更值得带走的东西。",
+      "expandLabel": "展开完整战报",
+      "collapseLabel": "收起完整战报",
+      "gridLabel": "发车位",
+      "finishLabel": "完赛位",
+      "dilemmaLabel": "困境",
+      "executionLabel": "应对",
+      "takeawayLabel": "精神启发",
+      "dilemmaLabelEn": "THE DILEMMA",
+      "executionLabelEn": "THE EXECUTION",
+      "takeawayLabelEn": "THE TAKEAWAY",
+      "countLabel": "03 DRIVES / 2016—2024"
+    },
+    "mentality": {
+      "index": "03",
+      "label": "MAX MENTALITY",
+      "title": "心态胶囊墙",
+      "titleEn": "MENTALITY WALL",
+      "description": "把那些在赛道上被验证过的心态，装进可以在日常生活里打开的小胶囊。按分类筛选，找到此刻最需要的一句。",
+      "allLabel": "全部",
+      "countSuffix": "句"
+    },
+    "pitWall": {
+      "index": "04",
+      "label": "THE PIT WALL",
+      "title": "这不是官方站点",
+      "titleEn": "BUILT BY FANS",
+      "description": "它由车迷发起、用开源方式维护。经典战役和语录不写死在页面里，而是放在 src/data/*.json 中，任何熟悉 GitHub 的人都可以补充、校对、翻译。",
+      "codeTitle": "懂代码？直接改 JSON",
+      "codeBody": "在 src/data/races.json 或 quotes.json 里新增条目，保持字段完整，提交 Pull Request。页面会自动读取，不需要改组件。",
+      "issueTitle": "不懂代码？提个 Issue",
+      "issueBody": "把比赛、语录或出处按模板贴进 Issue。维护者会帮你整理成数据，并把你写进贡献者名单。",
+      "primaryCta": "打开 GitHub 仓库",
+      "secondaryCta": "阅读共建指南",
+      "pipeline": ["src/data/*.json", "React render", "Fan-maintained UI"]
+    }
+  },
+  "footer": {
+    "disclaimer": "本站为非官方粉丝自制开源项目，仅用于学习与交流，与 Formula 1、Oracle Red Bull Racing 及 Max Verstappen 本人无任何官方关联。所有数据、图片均来自互联网公开渠道，版权归原作者所有。",
+    "statement": "UNOFFICIAL FAN PROJECT. NOT AFFILIATED WITH RED BULL RACING, FORMULA 1, OR MAX VERSTAPPEN.",
+    "builtWith": "Built with React, Vite, Tailwind CSS & an unreasonable amount of orange.",
+    "creditTitle": "数据、影像与赛道图来源",
+    "photoCredit": {
+      "label": "Max Verstappen, 2024 Dutch GP podium — Steffen Prößdorf",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-08-25_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_(headshot).jpg"
+    },
+    "trackCredit": {
+      "label": "Circuit maps via Wikimedia Commons",
+      "license": "CC BY-SA 3.0 / CC0 / Public domain",
+      "url": "https://commons.wikimedia.org/"
+    },
+    "backToTop": "返回顶部"
+  }
+}

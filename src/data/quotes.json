@@ -1,0 +1,114 @@
+{
+  "categories": [
+    {
+      "id": "focus",
+      "label": "专注当下",
+      "labelEn": "STAY PRESENT"
+    },
+    {
+      "id": "pressure",
+      "label": "抗压与大心脏",
+      "labelEn": "UNDER PRESSURE"
+    },
+    {
+      "id": "growth",
+      "label": "复盘与成长",
+      "labelEn": "REVIEW & GROW"
+    },
+    {
+      "id": "boundaries",
+      "label": "边界感",
+      "labelEn": "KEEP BOUNDARIES"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "push-until-the-end",
+      "en": "I'm just going to push until the end and I'm not going to look like it's too easy out there.",
+      "zh": "我会一路拼到最后，也不会让这一切看起来像是轻而易举。",
+      "context": "2021 阿布扎比大奖赛，赛后新闻发布会",
+      "contextEn": "2021 Abu Dhabi Grand Prix, post-race press conference",
+      "category": "专注当下",
+      "type": "press-conference",
+      "source": "FIA",
+      "sourceUrl": "https://www.fia.com/news/f1-2021-abu-dhabi-grand-prix-sunday-press-conference-transcript"
+    },
+    {
+      "id": "extract-the-most",
+      "en": "I know that I always try and extract the most out of it.",
+      "zh": "我知道，我总是试着把每一件事的极限都榨出来。",
+      "context": "2025 年 BBC Sport 专访，谈自我要求与冠军争夺",
+      "contextEn": "2025 BBC Sport exclusive, on self-demand and title fights",
+      "category": "专注当下",
+      "type": "interview",
+      "source": "BBC Sport",
+      "sourceUrl": "https://www.bbc.com/sport/formula1/articles/cx2pe1ky9j4o"
+    },
+    {
+      "id": "stayed-calm",
+      "en": "We stayed out of trouble, made the right calls, we stayed calm and we were flying.",
+      "zh": "我们避开了麻烦，做出了正确的决定，保持冷静，然后飞了起来。",
+      "context": "2024 圣保罗大奖赛，P17 起步夺冠后的采访",
+      "contextEn": "2024 São Paulo Grand Prix, after winning from P17",
+      "category": "抗压与大心脏",
+      "type": "interview",
+      "source": "Sky Sports",
+      "sourceUrl": "https://www.sky-sport.ch/en/articles/verstappen-moves-to-brink-of-title-with-stunning-comeback-win-in-brazil/"
+    },
+    {
+      "id": "simply-lovely",
+      "en": "You know what that is? Simply lovely.",
+      "zh": "你知道那是什么吗？简直美妙。",
+      "context": "2024 圣保罗大奖赛，冲线后的 Team Radio",
+      "contextEn": "2024 São Paulo Grand Prix, team radio at the chequered flag",
+      "category": "抗压与大心脏",
+      "type": "team-radio",
+      "source": "AFP / France 24",
+      "sourceUrl": "https://www.france24.com/en/live-news/20241103-verstappen-wins-chaotic-brazilian-grand-prix-norris-sixth"
+    },
+    {
+      "id": "never-settle",
+      "en": "I'm too... driven. Because I never settle for not good enough.",
+      "zh": "我太……有驱动力了。因为我从不接受「不够好」。",
+      "context": "2025 年 BBC Sport 专访，谈自己为何始终不满足",
+      "contextEn": "2025 BBC Sport exclusive, on why he never settles",
+      "category": "复盘与成长",
+      "type": "interview",
+      "source": "BBC Sport",
+      "sourceUrl": "https://www.bbc.com/sport/formula1/articles/cx2pe1ky9j4o"
+    },
+    {
+      "id": "keep-believing",
+      "en": "These moments teach you that you have to keep believing in yourself and in your own beliefs, and be a strong person about it.",
+      "zh": "这些时刻教会你：必须继续相信自己、相信自己的判断，并在这件事上做一个强大的人。",
+      "context": "2021 阿布扎比，回应银石与巴库的低谷如何让自己变得更好",
+      "contextEn": "2021 Abu Dhabi, on how the lows at Silverstone and Baku made him better",
+      "category": "复盘与成长",
+      "type": "press-conference",
+      "source": "FIA",
+      "sourceUrl": "https://www.fia.com/news/f1-2021-abu-dhabi-grand-prix-sunday-press-conference-transcript"
+    },
+    {
+      "id": "go-home",
+      "en": "I do what I need to do and then I go home. That's why I try to keep my life super simple, nothing crazy.",
+      "zh": "我把该做的事做完，然后回家。所以我尽量让生活保持简单，不搞什么疯狂的事。",
+      "context": "2026 年 2 月 Motorsport.com 采访，谈场外生活",
+      "contextEn": "February 2026 Motorsport.com interview, on life outside F1",
+      "category": "边界感",
+      "type": "interview",
+      "source": "Motorsport.com",
+      "sourceUrl": "https://au.motorsport.com/f1/news/max-verstappen-reveals-how-he-maintains-a-super-simple-life-amid-f1-success/10795084/"
+    },
+    {
+      "id": "life-will-not-change",
+      "en": "My life will not change now. I am, of course, very happy that I won the championship, that final achievement that I wanted in Formula 1 so everything else that comes now is a bonus.",
+      "zh": "我的人生不会因此改变。当然，我很开心赢得了世界冠军——那是我在 F1 想要的最终成就，所以之后到来的一切都是额外的奖赏。",
+      "context": "2021 阿布扎比，首夺世界冠军后的冠军新闻发布会",
+      "contextEn": "2021 Abu Dhabi, champion's press conference after his first title",
+      "category": "边界感",
+      "type": "press-conference",
+      "source": "FIA",
+      "sourceUrl": "https://www.fia.com/news/f1-2021-abu-dhabi-grand-prix-sunday-press-conference-transcript"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "max-verstappen-spirit",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Max Verstappen Spirit — an open-source fan-made mentality and iconic drives archive.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sync:stats": "node scripts/sync-stats.mjs",
+    "sync:stats:dry": "node scripts/sync-stats.mjs --dry-run"
+  },
+  "dependencies": {
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1"
+  }
+}

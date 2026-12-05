@@ -1,0 +1,113 @@
+{
+  "driver": {
+    "name": "Max Verstappen",
+    "nameZh": "马克斯·维斯塔潘",
+    "number": "33 / 1",
+    "team": "Oracle Red Bull Racing",
+    "nationality": "Netherlands",
+    "countryCode": "NED",
+    "birthDate": "1997-09-30",
+    "championships": [
+      2021,
+      2022,
+      2023,
+      2024
+    ]
+  },
+  "lastUpdated": "2026-11-29",
+  "lastUpdatedLabel": "数据截至 2026 赛季第 22 站后 · 自动同步",
+  "headlineStats": [
+    {
+      "id": "titles",
+      "label": "世界冠军",
+      "labelEn": "World Titles",
+      "value": 4,
+      "suffix": "×",
+      "detail": "2021 · 2022 · 2023 · 2024",
+      "accent": "orange"
+    },
+    {
+      "id": "wins",
+      "label": "大奖赛胜场",
+      "labelEn": "Grand Prix Wins",
+      "value": 75,
+      "suffix": "",
+      "detail": "F1 生涯分站胜场",
+      "accent": "red"
+    },
+    {
+      "id": "poles",
+      "label": "杆位",
+      "labelEn": "Pole Positions",
+      "value": 51,
+      "suffix": "",
+      "detail": "单圈速度的硬通货",
+      "accent": "blue"
+    },
+    {
+      "id": "podiums",
+      "label": "领奖台",
+      "labelEn": "Podiums",
+      "value": 140,
+      "suffix": "",
+      "detail": "把高峰变成日常",
+      "accent": "orange"
+    }
+  ],
+  "secondaryStats": [
+    {
+      "label": "参赛场次",
+      "labelEn": "Starts",
+      "value": "255"
+    },
+    {
+      "label": "生涯积分",
+      "labelEn": "Career Points",
+      "value": "3760.5"
+    },
+    {
+      "label": "2026 赛季排名",
+      "labelEn": "2026 Position",
+      "value": "P2"
+    },
+    {
+      "label": "2026 赛季积分",
+      "labelEn": "2026 Points",
+      "value": "316"
+    }
+  ],
+  "currentSeason": {
+    "year": 2026,
+    "roundsCompleted": 22,
+    "totalRounds": 23,
+    "wins": 4,
+    "podiums": 13,
+    "poles": 3,
+    "points": 316,
+    "position": "P2"
+  },
+  "sources": [
+    {
+      "label": "Formula 1 — Max Verstappen driver profile",
+      "url": "https://www.formula1.com/en/drivers/max-verstappen"
+    },
+    {
+      "label": "Jolpica F1 API — season schedule & standings",
+      "url": "https://api.jolpi.ca/ergast/f1/"
+    },
+    {
+      "label": "Red Bull Racing — Max Verstappen",
+      "url": "https://www.redbullracing.com/int-en/drivers/max-verstappen"
+    }
+  ],
+  "sync": {
+    "enabled": true,
+    "source": "Formula1.com + Jolpica F1 API",
+    "sourceUrl": "https://www.formula1.com/en/drivers/max-verstappen",
+    "scheduleSourceUrl": "https://api.jolpi.ca/ergast/f1/",
+    "season": 2026,
+    "round": 22,
+    "totalRounds": 23,
+    "lastRace": "Qatar Grand Prix"
+  }
+}
