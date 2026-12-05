@@ -76,6 +76,16 @@ npm run sync:stats
 - 这是定时轮询，不是 WebSocket 实时数据；通常最多有 6 小时延迟。
 - 如果仓库启用了受保护的 `main` 分支，`GITHUB_TOKEN` 可能无法直接 push。此时需要允许 GitHub Actions 机器人绕过保护，或把工作流改成自动创建 PR。
 
+## 部署到 Netlify
+
+项目根目录已包含 [`netlify.toml`](./netlify.toml)：
+
+- Build command：`npm run build`
+- Publish directory：`dist`
+- Node.js：22
+
+在 Netlify 中用 GitHub 登录，选择 **Add new site → Import an existing project**，连接本仓库即可。之后每次 `git push` 或自动同步提交都会触发重新部署。
+
 ## 目录结构
 
 ```text
@@ -120,6 +130,7 @@ npm run sync:stats
 ├─ LICENSE
 ├─ README.md
 ├─ index.html
+├─ netlify.toml
 ├─ package.json
 ├─ vite.config.js
 └─ package-lock.json
