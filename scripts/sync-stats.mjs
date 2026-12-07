@@ -11,7 +11,8 @@ const F1_DRIVER_URL =
 const API_BASE = process.env.JOLPICA_BASE ?? "https://api.jolpi.ca/ergast/f1";
 const DRIVER_ID = "max_verstappen";
 const USER_AGENT =
-  "Mozilla/5.0 (compatible; MaxVerstappenSpiritStatsSync/1.0; +https://github.com/BlackenLydon/max-verstappen-spirit)";
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
+  "(KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36";
 const DRY_RUN = process.argv.includes("--dry-run");
 const REQUEST_DELAY_MS = 180;
 
@@ -24,7 +25,12 @@ async function fetchWithRetry(url, { asJson }) {
     try {
       const response = await fetch(url, {
         headers: {
-          Accept: asJson ? "application/json" : "text/html,application/xhtml+xml",
+          Accept: asJson
+            ? "application/json, text/plain, */*"
+            : "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          "Accept-Language": "en-US,en;q=0.9",
+          "Cache-Control": "no-cache",
+          Referer: "https://www.formula1.com/",
           "User-Agent": USER_AGENT,
         },
         signal: AbortSignal.timeout(25_000),
@@ -89,6 +95,13 @@ function assert(condition, message) {
   if (!condition) throw new Error(`Data validation failed: ${message}`);
 }
 
+function parseSeasonYear(html) {
+  const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const match = text.match(/STATISTICS\s+(20\d{2})\s+SEASON/i);
+  if (!match) throw new Error("Could not read the current season year from Formula1.com.");
+  return Number(match[1]);
+}
+
 async function fetchOfficialStats() {
   const html = await fetchWithRetry(F1_DRIVER_URL, { asJson: false });
 
@@ -117,6 +130,7 @@ async function fetchOfficialStats() {
   assert(highestFinishMatch, `Could not read wins from Highest Race Finish: ${values.highestFinish}`);
 
   return {
+    seasonYear: parseSeasonYear(html),
     starts: toNumber(values.starts, "Grands Prix Entered"),
     careerPoints: toNumber(values.careerPoints, "Career Points"),
     wins: Number(highestFinishMatch[1]),
@@ -132,36 +146,88 @@ async function fetchOfficialStats() {
   };
 }
 
-async function fetchCurrentContext() {
-  const [schedulePayload, standingsPayload] = await Promise.all([
-    fetchWithRetry(`${API_BASE}/current.json`, { asJson: true }),
-    fetchWithRetry(`${API_BASE}/current/driverStandings.json?limit=100`, {
-      asJson: true,
-    }),
-  ]);
-
-  const raceTable = schedulePayload.MRData?.RaceTable;
-  const standingsList = standingsPayload.MRData?.StandingsTable?.StandingsLists?.[0];
-  const driver = standingsList?.DriverStandings?.find(
-    (entry) => entry.Driver?.driverId === DRIVER_ID,
+async function fetchOpenF1Context(seasonYear) {
+  const payload = await fetchWithRetry(
+    `https://api.openf1.org/v1/sessions?year=${seasonYear}&session_name=Race`,
+    { asJson: true },
   );
 
-  assert(raceTable?.season && raceTable.Races?.length, "Jolpica season schedule is empty.");
-  assert(driver, `Jolpica has no current standings for ${DRIVER_ID}.`);
+  const sessions = (Array.isArray(payload) ? payload : [])
+    .filter(
+      (session) =>
+        session.session_name === "Race" &&
+        session.is_cancelled !== true &&
+        session.date_start,
+    )
+    .sort((a, b) => new Date(a.date_start) - new Date(b.date_start));
 
-  const season = Number(raceTable.season);
-  const totalRounds = raceTable.Races.length;
-  const round = Number(standingsList.round);
+  assert(sessions.length, "OpenF1 schedule is empty.");
 
-  assert(round >= 1 && round <= totalRounds, `Invalid current round: ${round}/${totalRounds}.`);
+  const now = Date.now();
+  const completed = sessions.filter(
+    (session) => new Date(session.date_end ?? session.date_start).getTime() <= now,
+  );
+
+  assert(completed.length, "OpenF1 has no completed race sessions yet.");
+
+  const races = sessions.map((session, index) => ({
+    round: String(index + 1),
+    raceName: session.location
+      ? `${session.location} Grand Prix`
+      : `${session.country_name ?? "Grand Prix"} Grand Prix`,
+    date: session.date_start.slice(0, 10),
+  }));
 
   return {
-    season,
-    totalRounds,
-    round,
-    driver,
-    races: raceTable.Races,
+    season: seasonYear,
+    totalRounds: sessions.length,
+    round: completed.length,
+    driver: null,
+    races,
+    sourceLabel: "OpenF1 API",
+    sourceUrl: "https://api.openf1.org/",
   };
+}
+
+async function fetchCurrentContext(seasonYear) {
+  try {
+    const [schedulePayload, standingsPayload] = await Promise.all([
+      fetchWithRetry(`${API_BASE}/current.json`, { asJson: true }),
+      fetchWithRetry(`${API_BASE}/current/driverStandings.json?limit=100`, {
+        asJson: true,
+      }),
+    ]);
+
+    const raceTable = schedulePayload.MRData?.RaceTable;
+    const standingsList = standingsPayload.MRData?.StandingsTable?.StandingsLists?.[0];
+    const driver = standingsList?.DriverStandings?.find(
+      (entry) => entry.Driver?.driverId === DRIVER_ID,
+    );
+
+    assert(raceTable?.season && raceTable.Races?.length, "Jolpica season schedule is empty.");
+    assert(driver, `Jolpica has no current standings for ${DRIVER_ID}.`);
+
+    const season = Number(raceTable.season);
+    const totalRounds = raceTable.Races.length;
+    const round = Number(standingsList.round);
+
+    assert(round >= 1 && round <= totalRounds, `Invalid current round: ${round}/${totalRounds}.`);
+
+    return {
+      season,
+      totalRounds,
+      round,
+      driver,
+      races: raceTable.Races,
+      sourceLabel: "Jolpica F1 API",
+      sourceUrl: "https://api.jolpi.ca/ergast/f1/",
+    };
+  } catch (error) {
+    console.warn(
+      `Jolpica unavailable (${error.message}); falling back to OpenF1 for the race schedule.`,
+    );
+    return fetchOpenF1Context(seasonYear);
+  }
 }
 
 function findStat(stats, id) {
@@ -177,10 +243,13 @@ function findSecondary(stats, label) {
 }
 
 async function buildNextStats(existing) {
-  const [official, current] = await Promise.all([
-    fetchOfficialStats(),
-    fetchCurrentContext(),
-  ]);
+  const official = await fetchOfficialStats();
+  const current = await fetchCurrentContext(official.seasonYear);
+
+  assert(
+    current.season === official.seasonYear,
+    `Season mismatch: official=${official.seasonYear}, schedule=${current.season}.`,
+  );
 
   const completedSeason = current.round >= current.totalRounds;
   const currentPosition = official.seasonPosition;
@@ -298,9 +367,9 @@ async function buildNextStats(existing) {
 
   nextStats.sync = {
     enabled: true,
-    source: "Formula1.com + Jolpica F1 API",
+    source: `Formula1.com + ${current.sourceLabel}`,
     sourceUrl: F1_DRIVER_URL,
-    scheduleSourceUrl: "https://api.jolpi.ca/ergast/f1/",
+    scheduleSourceUrl: current.sourceUrl,
     season: current.season,
     round: current.round,
     totalRounds: current.totalRounds,
@@ -311,16 +380,18 @@ async function buildNextStats(existing) {
     label: "Formula 1 — Max Verstappen driver profile",
     url: F1_DRIVER_URL,
   };
-  const jolpicaSource = {
-    label: "Jolpica F1 API — season schedule & standings",
-    url: "https://api.jolpi.ca/ergast/f1/",
+  const scheduleSource = {
+    label: `${current.sourceLabel} — race schedule`,
+    url: current.sourceUrl,
   };
+  const scheduleUrls = ["https://api.jolpi.ca/ergast/f1/", "https://api.openf1.org/"];
 
   nextStats.sources = [
     officialSource,
-    jolpicaSource,
+    scheduleSource,
     ...nextStats.sources.filter(
-      (source) => ![officialSource.url, jolpicaSource.url].includes(source.url),
+      (source) =>
+        source.url !== officialSource.url && !scheduleUrls.includes(source.url),
     ),
   ];
 

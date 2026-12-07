@@ -14,8 +14,8 @@
       2024
     ]
   },
-  "lastUpdated": "2026-11-29",
-  "lastUpdatedLabel": "数据截至 2026 赛季第 22 站后 · 自动同步",
+  "lastUpdated": "2026-12-06",
+  "lastUpdatedLabel": "2026 赛季收官后 · 自动同步",
   "headlineStats": [
     {
       "id": "titles",
@@ -30,7 +30,7 @@
       "id": "wins",
       "label": "大奖赛胜场",
       "labelEn": "Grand Prix Wins",
-      "value": 75,
+      "value": 76,
       "suffix": "",
       "detail": "F1 生涯分站胜场",
       "accent": "red"
@@ -48,7 +48,7 @@
       "id": "podiums",
       "label": "领奖台",
       "labelEn": "Podiums",
-      "value": 140,
+      "value": 141,
       "suffix": "",
       "detail": "把高峰变成日常",
       "accent": "orange"
@@ -58,12 +58,12 @@
     {
       "label": "参赛场次",
       "labelEn": "Starts",
-      "value": "255"
+      "value": "256"
     },
     {
       "label": "生涯积分",
       "labelEn": "Career Points",
-      "value": "3760.5"
+      "value": "3785.5"
     },
     {
       "label": "2026 赛季排名",
@@ -73,17 +73,17 @@
     {
       "label": "2026 赛季积分",
       "labelEn": "2026 Points",
-      "value": "316"
+      "value": "341"
     }
   ],
   "currentSeason": {
     "year": 2026,
-    "roundsCompleted": 22,
+    "roundsCompleted": 23,
     "totalRounds": 23,
-    "wins": 4,
-    "podiums": 13,
+    "wins": 5,
+    "podiums": 14,
     "poles": 3,
-    "points": 316,
+    "points": 341,
     "position": "P2"
   },
   "sources": [
@@ -92,7 +92,7 @@
       "url": "https://www.formula1.com/en/drivers/max-verstappen"
     },
     {
-      "label": "Jolpica F1 API — season schedule & standings",
+      "label": "Jolpica F1 API — race schedule",
       "url": "https://api.jolpi.ca/ergast/f1/"
     },
     {
@@ -106,8 +106,8 @@
     "sourceUrl": "https://www.formula1.com/en/drivers/max-verstappen",
     "scheduleSourceUrl": "https://api.jolpi.ca/ergast/f1/",
     "season": 2026,
-    "round": 22,
+    "round": 23,
     "totalRounds": 23,
-    "lastRace": "Qatar Grand Prix"
+    "lastRace": "Abu Dhabi Grand Prix"
   }
 }
