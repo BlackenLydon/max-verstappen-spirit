@@ -1,5 +1,7 @@
 # Max Verstappen Spirit
 
+**在线访问：[https://max-verstappen-spirit.netlify.app/](https://max-verstappen-spirit.netlify.app/)**
+
 > 维斯塔潘精神图鉴 —— 一个开源的 F1 车迷站点，用遥测仪表盘的方式，记录经典战役、真实语录，以及那些可以被带进日常生活的心态。
 
 这不是官方站点，也不打算做成“资料百科”。它只回答一个问题：**除了冠军数字，维斯塔潘的比赛里还有什么值得普通人带走？**
@@ -9,7 +11,7 @@
 - **Hero 遥测区**：生涯核心数据、当前赛季快照、今日心态随机卡
 - **Iconic Drives**：3 场经典战役，发车位 → 完赛位的视觉对比，展开查看「困境 / 应对 / 精神启发」
 - **Max Mentality**：8 条中英双语真实语录，按「专注当下 / 抗压与大心脏 / 复盘与成长 / 边界感」筛选
-- **The Pit Wall**：开源共建说明、GitHub 占位链接、Issue / PR 入口
+- **The Pit Wall**：开源共建说明、GitHub 仓库、Issue / PR 入口
 - **Footer**：数据截止日期、影像与赛道图授权说明
 
 ## 技术栈
@@ -77,6 +79,8 @@ npm run sync:stats
 - 如果仓库启用了受保护的 `main` 分支，`GITHUB_TOKEN` 可能无法直接 push。此时需要允许 GitHub Actions 机器人绕过保护，或把工作流改成自动创建 PR。
 
 ## 部署到 Netlify
+
+当前线上地址：[https://max-verstappen-spirit.netlify.app/](https://max-verstappen-spirit.netlify.app/)
 
 项目根目录已包含 [`netlify.toml`](./netlify.toml)：
 
