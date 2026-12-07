@@ -6,6 +6,12 @@ on:
     # the site within a few hours without hammering either source.
     - cron: "0 */6 * * *"
   workflow_dispatch:
+  # Run a smoke test whenever the sync code or this workflow changes.
+  # Do not include stats.json here, or the bot's data commit would loop.
+  push:
+    paths:
+      - "scripts/sync-stats.mjs"
+      - ".github/workflows/sync-stats.yml"
 
 permissions:
   contents: write
