@@ -39,6 +39,7 @@ git checkout -b data/add-my-favorite-race
 | 想补充什么 | 改哪个文件 |
 |---|---|
 | 经典战役 | `src/data/races.json` |
+| 最新赛季回顾（2026 逐站数据、9 场重点战报、年度排名） | `src/data/season2026.json` |
 | 心态语录 / Team Radio | `src/data/quotes.json` |
 | 生涯数据（自动同步，请勿手改） | `src/data/stats.json` |
 | 站点文案、导航、GitHub 链接 | `src/data/site.json` |
@@ -92,7 +93,30 @@ git checkout -b data/add-my-favorite-race
 
 **建议补全**：`grandPrixEn`、`circuit`、`date`、`laps`、`headline`、`stat`、`raceTime`、`winningMargin`、`trackImage`。
 
-### 4. 新增一条心态语录
+### 4. 更新最新赛季回顾
+
+`src/data/season2026.json` 是「2026 赛季回顾」模块的全部内容：23 站逐站结果、积分曲线、前后半程对比、9 场重点战报、年度排名与来源。
+
+它和 `stats.json` 不同，**不是自动同步的**——因为这个模块要的是叙事，而叙事需要人来写。数据部分请以 Jolpica F1 API 和官方比赛报告为准。
+
+| 字段 | 用途 |
+|---|---|
+| `season` | 赛季标题、导语、结论、冠军信息、年度前五 |
+| `stats` | 顶部六张数据卡 |
+| `splits` | 前 15 站 / 后 8 站的对比 |
+| `rounds` | 23 站逐站数据，驱动积分曲线与点击详情 |
+| `sprints` | 6 场冲刺赛的得分明细（总积分 = 正赛 321 + 冲刺 20） |
+| `chapters` | 战报的章节分类（追车 / 破冰 / 统治 / 毫厘） |
+| `highlights` | 9 场重点战报，每场含困境、应对、精神启发和 4 个关键数字 |
+| `insights` / `sources` | 三条年度观察与数据来源 |
+
+**加一场战报**：在 `highlights` 里追加对象，`chapter` 必须是 `chapters` 里已有的 id，`round` 必须是 `rounds` 里存在的轮次。卡片数量、筛选计数、章节统计都会自动更新。
+
+**改一条数据**（例如某站积分或名次）：只改 `rounds` 里对应轮次，积分曲线会自动重算。注意 `rounds` 的 `cumulative` 是手动写入的累计值，修改前一站之后要顺延检查后面的值。
+
+**核对公式**：`rounds` 最后一站的 `cumulative`（正赛累计）+ `sprints.totalPoints` 必须等于 `season.standings` 中 Max 的年度积分。
+
+### 5. 新增一条心态语录
 
 在 `src/data/quotes.json` 的 `quotes` 数组里追加：
 
@@ -121,7 +145,7 @@ git checkout -b data/add-my-favorite-race
 
 **注意：** 不要凭记忆写“名言”。找不到原话时，请在 Issue 里写「待查证」，不要编造。翻译可以意译，但要保留原意和语气。
 
-### 5. 生涯数据是自动同步的（请不要手改）
+### 6. 生涯数据是自动同步的（请不要手改）
 
 `src/data/stats.json` 现在由 GitHub Actions 每 6 小时自动同步，主来源是 Formula 1 官方车手页，赛程与轮次来自 Jolpica F1 API。工作流会：
 
@@ -149,7 +173,7 @@ git checkout -b data/add-my-favorite-race
 
 如果官方页面结构变化导致工作流失败，维护者需要调整 [`scripts/sync-stats.mjs`](./scripts/sync-stats.mjs)，而不是直接覆盖数据。
 
-### 6. 本地检查
+### 7. 本地检查
 
 ```bash
 # 确认 JSON 没有语法错误
@@ -166,7 +190,7 @@ npm run build
 - 移动端有没有横向溢出
 - 语录筛选是否能筛到新分类
 
-### 7. 提交 PR
+### 8. 提交 PR
 
 ```bash
 git add src/data/

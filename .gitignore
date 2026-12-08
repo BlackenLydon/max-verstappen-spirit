@@ -6,3 +6,6 @@ dist
 *.local
 .DS_Store
 Thumbs.db
+
+# 交付预览截图（可用 preview 目录重新生成）
+preview/

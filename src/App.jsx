@@ -4,8 +4,10 @@ import MentalityWall from "./components/MentalityWall";
 import Navbar from "./components/Navbar";
 import PitWall from "./components/PitWall";
 import RaceTimeline from "./components/RaceTimeline";
+import SeasonReview from "./components/SeasonReview";
 import quotesData from "./data/quotes.json";
 import races from "./data/races.json";
+import season2026 from "./data/season2026.json";
 import site from "./data/site.json";
 import stats from "./data/stats.json";
 
@@ -23,6 +25,7 @@ export default function App() {
 
       <main id="main-content">
         <Hero stats={stats} site={site} quotes={quotesData.quotes} />
+        <SeasonReview data={season2026} section={site.sections.season2026} />
         <RaceTimeline races={races} section={site.sections.races} />
         <MentalityWall
           data={quotesData}

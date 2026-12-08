@@ -11,6 +11,11 @@
       "labelEn": "TELEMETRY"
     },
     {
+      "id": "season-2026",
+      "label": "2026 回顾",
+      "labelEn": "SEASON 2026"
+    },
+    {
       "id": "iconic-drives",
       "label": "经典战役",
       "labelEn": "ICONIC DRIVES"
@@ -47,8 +52,15 @@
       "titleEn": "THE NUMBERS",
       "description": "数字不会替你感受压力，但它们记录了一个人如何把压力变成结果。数据由 GitHub Actions 自动同步，并保留可审查的 src/data/stats.json。"
     },
-    "races": {
+    "season2026": {
       "index": "02",
+      "label": "LATEST SEASON / HUMAN STORY",
+      "title": "2026 赛季回顾",
+      "titleEn": "SEASON REVIEW",
+      "description": "规则重置的第一年，没有第五座冠军。但最后 8 站的 5 场胜利、一场 0.196 秒的惜败，和 4 次把赛车开回维修区的退赛，拼出了一个比夺冠更完整的赛季故事。"
+    },
+    "races": {
+      "index": "03",
       "label": "ICONIC DRIVES",
       "title": "经典战役",
       "titleEn": "ICONIC DRIVES",
@@ -66,7 +78,7 @@
       "countLabel": "03 DRIVES / 2016—2024"
     },
     "mentality": {
-      "index": "03",
+      "index": "04",
       "label": "MAX MENTALITY",
       "title": "心态胶囊墙",
       "titleEn": "MENTALITY WALL",
@@ -75,7 +87,7 @@
       "countSuffix": "句"
     },
     "pitWall": {
-      "index": "04",
+      "index": "05",
       "label": "THE PIT WALL",
       "title": "这不是官方站点",
       "titleEn": "BUILT BY FANS",

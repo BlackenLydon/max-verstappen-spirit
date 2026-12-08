@@ -1,0 +1,362 @@
+{
+  "season": {
+    "year": 2026,
+    "title": "2026 赛季回顾",
+    "titleEn": "SEASON REVIEW 2026",
+    "label": "LATEST SEASON",
+    "tagline": "最后一次规则重置之后，第一个赛季的故事",
+    "lede": "2026 是一次彻底的规则重置：新动力单元、主动空气动力学、第十一支车队入局。红牛-福特的新引擎在第一年并不完美，马克斯在前 15 站一场未胜，其中 4 次因为赛车问题退赛。但从雪邦的雨夜开始，他在最后 8 站拿下 5 场胜利、9 次登台，把一支仍在学习新规则的赛车，开到年度亚军的位置。",
+    "meta": [
+      { "label": "赛季", "value": "2026" },
+      { "label": "分站数", "value": "23" },
+      { "label": "首站", "value": "03.08 墨尔本" },
+      { "label": "收官", "value": "12.06 阿布扎比" }
+    ],
+    "verdict": "这一年没有第五座冠军。但 29.69% 的职业生涯胜率，比任何一次夺冠都掷地有声。",
+    "verdictNote": "超越 Michael Schumacher 的 29.64%，排在所有参赛场次超过 80 场车手中第一。",
+    "verdictEn": "THE YEAR WITHOUT A FIFTH TITLE",
+    "champion": {
+      "name": "Kimi Antonelli",
+      "nameZh": "基米·安东内利",
+      "team": "Mercedes",
+      "points": 442,
+      "wins": 10,
+      "clinch": "墨西哥城站提前 4 站加冕，20 岁成为 F1 史上最年轻世界冠军"
+    },
+    "standings": [
+      { "pos": "P1", "driver": "Kimi Antonelli", "team": "Mercedes", "points": 442, "wins": 10, "self": false },
+      { "pos": "P2", "driver": "Max Verstappen", "team": "Red Bull Ford", "points": 341, "wins": 5, "self": true },
+      { "pos": "P3", "driver": "George Russell", "team": "Mercedes", "points": 294, "wins": 3, "self": false },
+      { "pos": "P4", "driver": "Lando Norris", "team": "McLaren", "points": 284, "wins": 3, "self": false },
+      { "pos": "P5", "driver": "Lewis Hamilton", "team": "Ferrari", "points": 283, "wins": 1, "self": false }
+    ]
+  },
+  "stats": [
+    { "id": "position", "label": "年度排名", "labelEn": "Standing", "value": "P2", "detail": "落后冠军 101 分", "accent": "orange" },
+    { "id": "points", "label": "赛季积分", "labelEn": "Points", "value": "341", "detail": "含冲刺赛 20 分", "accent": "orange" },
+    { "id": "wins", "label": "分站冠军", "labelEn": "Wins", "value": "5", "detail": "全部来自最后 8 站", "accent": "red" },
+    { "id": "podiums", "label": "领奖台", "labelEn": "Podiums", "value": "14", "detail": "11 次正赛 + 3 次冲刺赛", "accent": "orange" },
+    { "id": "poles", "label": "正赛杆位", "labelEn": "Poles", "value": "3", "detail": "雪邦 · 新加坡 · 拉斯维加斯", "accent": "blue" },
+    { "id": "fastest", "label": "最快圈", "labelEn": "Fastest Laps", "value": "4", "detail": "墨尔本 · 雪邦 · 阿布扎比等", "accent": "orange" }
+  ],
+  "splits": [
+    {
+      "label": "前 15 站",
+      "labelEn": "ROUNDS 01–15",
+      "points": 151,
+      "wins": 0,
+      "podiums": 5,
+      "dnf": 4,
+      "note": "在旧问题与新规则之间找平衡：8 次前六，4 次退赛，最好成绩是奥地利的 P2。"
+    },
+    {
+      "label": "后 8 站",
+      "labelEn": "ROUNDS 16–23",
+      "points": 190,
+      "wins": 5,
+      "podiums": 9,
+      "dnf": 0,
+      "note": "雪邦的雨夜成为分水岭：5 胜 3 亚 1 季 1 第四，最后 8 站积分是全季的 55.7%。"
+    }
+  ],
+  "rounds": [
+    { "round": 1, "short": "AUS", "gp": "澳大利亚", "date": "2026-03-08", "grid": 20, "finish": 6, "points": 8, "cumulative": 8, "result": "points", "note": "排位赛撞车，从第 20 位发车，最终 P6 并做出全场最快圈。" },
+    { "round": 2, "short": "CHN", "gp": "中国", "date": "2026-03-15", "grid": 8, "finish": null, "points": 0, "cumulative": 8, "result": "dnf", "note": "第 45 圈退赛，赛季第一次零分。" },
+    { "round": 3, "short": "JPN", "gp": "日本", "date": "2026-03-29", "grid": 11, "finish": 8, "points": 4, "cumulative": 12, "result": "points", "note": "铃鹿第 11 位发车，带回 P8。" },
+    { "round": 4, "short": "MIA", "gp": "迈阿密", "date": "2026-05-03", "grid": 2, "finish": 5, "points": 10, "cumulative": 22, "result": "points", "note": "冲刺赛 P5 得 4 分；正赛起步打转，仍从第 2 位发车带回 P5。" },
+    { "round": 5, "short": "CAN", "gp": "加拿大", "date": "2026-05-24", "grid": 6, "finish": 3, "points": 15, "cumulative": 37, "result": "podium", "note": "赛季首个领奖台，也是红牛本赛季第一次登台。" },
+    { "round": 6, "short": "MON", "gp": "摩纳哥", "date": "2026-06-07", "grid": 2, "finish": null, "points": 0, "cumulative": 37, "result": "dnf", "note": "第 2 位发车，因可靠性问题未起跑。" },
+    { "round": 7, "short": "BCN", "gp": "巴塞罗那", "date": "2026-06-14", "grid": 5, "finish": 4, "points": 12, "cumulative": 49, "result": "points", "note": "汉密尔顿拿下法拉利首胜的那一场，P4 完赛。" },
+    { "round": 8, "short": "AUT", "gp": "奥地利", "date": "2026-06-28", "grid": 5, "finish": 2, "points": 18, "cumulative": 67, "result": "podium", "note": "排位赛受黄旗影响，正赛追到 P2，仅落后拉塞尔 1.611 秒。" },
+    { "round": 9, "short": "GBR", "gp": "英国", "date": "2026-07-05", "grid": 7, "finish": null, "points": 0, "cumulative": 67, "result": "dnf", "note": "尾翼故障，在斯托弯失控冲出砂石区退赛。" },
+    { "round": 10, "short": "BEL", "gp": "比利时", "date": "2026-07-19", "grid": 2, "finish": 3, "points": 15, "cumulative": 82, "result": "podium", "note": "开局一度超越安东内利，最终 P3。" },
+    { "round": 11, "short": "HUN", "gp": "匈牙利", "date": "2026-07-26", "grid": 4, "finish": 2, "points": 18, "cumulative": 100, "result": "podium", "note": "诺里斯获胜，他顶住汉密尔顿的追击拿到 P2。" },
+    { "round": 12, "short": "NED", "gp": "荷兰", "date": "2026-08-23", "grid": 7, "finish": null, "points": 0, "cumulative": 100, "result": "dnf", "note": "主场首圈 14 号弯严重撞车，人无大碍但退赛。" },
+    { "round": 13, "short": "ITA", "gp": "意大利", "date": "2026-09-06", "grid": 5, "finish": 3, "points": 15, "cumulative": 115, "result": "podium", "note": "蒙扎 P3，排在两台迈凯伦之前。" },
+    { "round": 14, "short": "ESP", "gp": "西班牙", "date": "2026-09-13", "grid": 3, "finish": 2, "points": 18, "cumulative": 133, "result": "podium", "note": "马德里新赛道首秀，P2 并守住诺里斯。" },
+    { "round": 15, "short": "AZE", "gp": "阿塞拜疆", "date": "2026-09-26", "grid": 8, "finish": 2, "points": 18, "cumulative": 151, "result": "podium", "note": "第 8 位发车追到 P2，0.196 秒之差输给拉塞尔。" },
+    { "round": 16, "short": "BHR", "gp": "巴林（雪邦）", "date": "2026-10-04", "grid": 1, "finish": 1, "points": 25, "cumulative": 176, "result": "win", "note": "赛季首胜。雨战两次推迟发车，第 13 圈夺回领先并守住。" },
+    { "round": 17, "short": "SGP", "gp": "新加坡", "date": "2026-10-11", "grid": 1, "finish": 1, "points": 25, "cumulative": 201, "result": "win", "note": "冲刺赛 + 正赛双胜，正赛全程领跑，首次征服滨海湾。" },
+    { "round": 18, "short": "USA", "gp": "美国", "date": "2026-10-25", "grid": 2, "finish": 3, "points": 15, "cumulative": 216, "result": "podium", "note": "奥斯汀 P3；本站后正式退出年度冠军争夺。" },
+    { "round": 19, "short": "MEX", "gp": "墨西哥城", "date": "2026-11-01", "grid": 5, "finish": 1, "points": 25, "cumulative": 241, "result": "win", "note": "第 5 位发车夺冠，顶住汉密尔顿 0.799 秒。安东内利同日加冕。" },
+    { "round": 20, "short": "SP", "gp": "圣保罗", "date": "2026-11-08", "grid": 21, "finish": 2, "points": 18, "cumulative": 259, "result": "podium", "note": "受罚第 21 位发车，湿地下追到 P2，全场超越 19 台车。" },
+    { "round": 21, "short": "LVG", "gp": "拉斯维加斯", "date": "2026-11-22", "grid": 1, "finish": 1, "points": 25, "cumulative": 284, "result": "win", "note": "35 次领跑易主的一场比赛，最后 3 圈锁定胜局。" },
+    { "round": 22, "short": "QAT", "gp": "卡塔尔", "date": "2026-11-29", "grid": 6, "finish": 4, "points": 12, "cumulative": 296, "result": "points", "note": "P4 到手，提前一站锁定年度亚军。" },
+    { "round": 23, "short": "UAE", "gp": "阿布扎比", "date": "2026-12-06", "grid": 4, "finish": 1, "points": 25, "cumulative": 321, "result": "win", "note": "倒数第二圈超越皮亚斯特里，以一场胜利收官。" }
+  ],
+  "sprints": {
+    "totalPoints": 20,
+    "results": [
+      { "round": 2, "gp": "中国", "finish": 9, "points": 0 },
+      { "round": 4, "gp": "迈阿密", "finish": 5, "points": 4 },
+      { "round": 5, "gp": "加拿大", "finish": 7, "points": 2 },
+      { "round": 9, "gp": "英国", "finish": 6, "points": 3 },
+      { "round": 12, "gp": "荷兰", "finish": 6, "points": 3 },
+      { "round": 17, "gp": "新加坡", "finish": 1, "points": 8 }
+    ]
+  },
+  "chapters": [
+    { "id": "comeback", "label": "追车", "labelEn": "THE CHARGE", "desc": "从队尾与罚退里往外跑" },
+    { "id": "breakthrough", "label": "破冰", "labelEn": "THE BREAKTHROUGH", "desc": "第 16 站，赛季第一场胜利" },
+    { "id": "dominance", "label": "统治", "labelEn": "THE RUN-IN", "desc": "最后 8 站 5 胜的收官冲刺" },
+    { "id": "heartbreak", "label": "毫厘", "labelEn": "BY A WHISKER", "desc": "差一点就赢下来的两场" }
+  ],
+  "highlights": [
+    {
+      "id": "australia-2026-comeback",
+      "round": 1,
+      "chapter": "comeback",
+      "gp": "澳大利亚大奖赛",
+      "gpEn": "Australian Grand Prix",
+      "circuit": "Albert Park Circuit",
+      "circuitZh": "阿尔伯特公园赛道",
+      "date": "2026-03-08",
+      "grid": 20,
+      "finish": 6,
+      "points": 8,
+      "tag": "从第 20 位起步",
+      "tagEn": "P20 → P6",
+      "headline": "赛季第一场，先学会在队尾把车开回家",
+      "dilemma": "排位赛撞车，新赛季的第一场比赛就要从第 20 位、也就是最后一排发车。新规则下的赛车还远没有调顺，前方是一整片需要一台一台超过去的中游车阵。",
+      "execution": "他没有把第一站当成一次赌博。发车后一圈一圈地推进，避开起步阶段的混乱，用稳定的节奏把位置一个一个要回来，最终以 P6 完赛，并在第 43 圈做出全场最快圈——1:22.091。",
+      "takeaway": "一个糟糕的周末开头，不等于一个糟糕的周末。把能拿的分拿完，是一整个赛季里最容易被低估的能力。",
+      "metrics": [
+        { "label": "发车位", "value": "P20" },
+        { "label": "完赛", "value": "P6" },
+        { "label": "净提升", "value": "+14" },
+        { "label": "最快圈", "value": "1:22.091" }
+      ]
+    },
+    {
+      "id": "austria-2026",
+      "round": 8,
+      "chapter": "heartbreak",
+      "gp": "奥地利大奖赛",
+      "gpEn": "Austrian Grand Prix",
+      "circuit": "Red Bull Ring",
+      "circuitZh": "红牛环赛道",
+      "date": "2026-06-28",
+      "grid": 5,
+      "finish": 2,
+      "points": 18,
+      "tag": "主场追到 P2",
+      "tagEn": "P5 → P2",
+      "headline": "排位赛被黄旗打断，正赛把差距追到 1.6 秒",
+      "dilemma": "红牛的主场，排位赛最后一圈他因为身旁的黄旗被迫收油，只能从第 5 位发车。拉塞尔拿下杆位，而梅赛德斯在这一站的速度看起来不在一个层级。",
+      "execution": "正赛里他把轮胎窗口守得很死，一圈一圈把差距吃掉，最后顶到 P2，落后拉塞尔 1.611 秒，同时把安东内利挡在身后 0.3 秒。这是他在前 15 站里最接近胜利的一次。",
+      "takeaway": "接近，本身也是信息。它告诉你差多少、差在哪，以及下一次该从哪里开始。",
+      "metrics": [
+        { "label": "发车位", "value": "P5" },
+        { "label": "完赛", "value": "P2" },
+        { "label": "落后", "value": "+1.611s" },
+        { "label": "领先季军", "value": "0.3s" }
+      ]
+    },
+    {
+      "id": "baku-2026",
+      "round": 15,
+      "chapter": "heartbreak",
+      "gp": "阿塞拜疆大奖赛",
+      "gpEn": "Azerbaijan Grand Prix",
+      "circuit": "Baku City Circuit",
+      "circuitZh": "巴库城市赛道",
+      "date": "2026-09-26",
+      "grid": 8,
+      "finish": 2,
+      "points": 18,
+      "tag": "0.196 秒",
+      "tagEn": "0.196s GAP",
+      "headline": "全场最接近的一场，也是全场最疼的一场",
+      "dilemma": "第 8 位发车，安全车两次重启把比赛切成碎片。重启之后，他和拉塞尔迅速甩开所有人，变成一场只有两台车的决斗，而对方的车在这一站有杆位级的单圈速度。",
+      "execution": "他没有选择保 P2。最后十几圈他把能用的每一段轮胎都用到极限，一直贴到拉塞尔的尾翼，冲线时只差 0.196 秒——这是自 2002 年美国站以来 F1 最接近的一次冠亚军差距，也是拉塞尔职业生涯的第一个大满贯。",
+      "takeaway": "0.196 秒不是失败的长度，是「已经足够接近」的证据。真正的差距往往不在最后一圈，而在前面那些没被看见的圈里。",
+      "metrics": [
+        { "label": "发车位", "value": "P8" },
+        { "label": "完赛", "value": "P2" },
+        { "label": "冠亚差距", "value": "0.196s" },
+        { "label": "自 2002 年以来最小", "value": "F1 Record" }
+      ]
+    },
+    {
+      "id": "bahrain-malaysia-2026",
+      "round": 16,
+      "chapter": "breakthrough",
+      "gp": "巴林大奖赛（雪邦）",
+      "gpEn": "Bahrain GP in Malaysia",
+      "circuit": "Sepang International Circuit",
+      "circuitZh": "雪邦国际赛道",
+      "date": "2026-10-04",
+      "grid": 1,
+      "finish": 1,
+      "points": 25,
+      "tag": "赛季首胜",
+      "tagEn": "FIRST WIN",
+      "headline": "雨、软件故障、两次发车；第 13 圈之后，比赛只剩他一个人",
+      "dilemma": "这是他本赛季第一个杆位，也是本赛季第一个不属于梅赛德斯引擎的杆位。但发车被推迟了两次：先是大雨，然后是编队圈里多台赛车因为软件问题停在赛道上。等到比赛真正开始，湿地上梅赛德斯双雄的起步把他挤到了后面。",
+      "execution": "他没有急着在湿地上硬拼。第 13 圈，他在一次安全车前后干净地越过两台梅赛德斯，拿到领先，然后再没有把位置交出去。55 圈后冲线，领先安东内利 2.307 秒，并拿下全场最快圈。这是福特动力单元自 2003 年巴西站以来的第一场胜利。",
+      "takeaway": "别人都在等比赛开始的时候，比赛其实已经开始了。真正的准备，是在发车灯亮之前就完成的。",
+      "metrics": [
+        { "label": "发车位", "value": "P1" },
+        { "label": "完赛", "value": "P1" },
+        { "label": "领先亚军", "value": "+2.307s" },
+        { "label": "最快圈", "value": "1:38.220" }
+      ]
+    },
+    {
+      "id": "singapore-2026",
+      "round": 17,
+      "chapter": "dominance",
+      "gp": "新加坡大奖赛",
+      "gpEn": "Singapore Grand Prix",
+      "circuit": "Marina Bay Street Circuit",
+      "circuitZh": "滨海湾街道赛道",
+      "date": "2026-10-11",
+      "grid": 1,
+      "finish": 1,
+      "points": 25,
+      "tag": "双胜",
+      "tagEn": "SPRINT + GP",
+      "headline": "冲刺赛夺冠，正赛从杆位领跑到终点",
+      "dilemma": "滨海湾是他职业生涯里一直没有赢过的赛道之一。周末的第一场冲刺赛就被大雨推迟，湿滑的街道上九台车退赛，比赛随时可能变成一场抽奖。",
+      "execution": "冲刺赛他从杆位发车，丢掉领先之后又因为拉塞尔撞车拿回位置，最终赢下这场混乱的短程赛。正赛他再次拿下杆位，起步挡住勒克莱尔的进攻，然后领跑了全部 62 圈，以 7.335 秒的优势拿下滨海湾首胜，也是赛季第一次连胜。",
+      "takeaway": "把一条从没赢过的赛道变成赢过的赛道，靠的不是更强的车，是把每一个弯都跑成同一个弯的重复能力。",
+      "metrics": [
+        { "label": "冲刺赛", "value": "P1" },
+        { "label": "正赛杆位", "value": "P1" },
+        { "label": "领跑圈数", "value": "62 / 62" },
+        { "label": "领先亚军", "value": "+7.335s" }
+      ]
+    },
+    {
+      "id": "mexico-2026",
+      "round": 19,
+      "chapter": "dominance",
+      "gp": "墨西哥城大奖赛",
+      "gpEn": "Mexico City Grand Prix",
+      "circuit": "Autódromo Hermanos Rodríguez",
+      "circuitZh": "罗德里格斯兄弟赛道",
+      "date": "2026-11-01",
+      "grid": 5,
+      "finish": 1,
+      "points": 25,
+      "tag": "0.799 秒",
+      "tagEn": "0.799s WIN",
+      "headline": "在新科世界冠军加冕的同一天，他赢下了这场比赛",
+      "dilemma": "汉密尔顿拿下法拉利生涯的首个杆位，发车后两台法拉利在第 4 弯争抢领先时双双冲出赛道，混乱里他从第 5 位被推到了领先集团。但从这一刻起，任何一次多余的防守都可能把胜利还回去。",
+      "execution": "勒克莱尔因为切弯获利被罚 5 秒，他在对方进站受罚后接过领先，然后用稳定的圈速守住汉密尔顿，最后以 0.799 秒的优势冲线，四站里拿下第三胜。同一天，安东内利以 P3 完赛，20 岁加冕 F1 史上最年轻的世界冠军。",
+      "takeaway": "个人状态和赛季结果可以脱钩。你控制不了别人什么时候加冕，但你可以决定自己在这一天怎么跑完。",
+      "metrics": [
+        { "label": "发车位", "value": "P5" },
+        { "label": "完赛", "value": "P1" },
+        { "label": "领先亚军", "value": "+0.799s" },
+        { "label": "四站第三胜", "value": "3 / 4" }
+      ]
+    },
+    {
+      "id": "sao-paulo-2026",
+      "round": 20,
+      "chapter": "comeback",
+      "gp": "圣保罗大奖赛",
+      "gpEn": "São Paulo Grand Prix",
+      "circuit": "Autódromo José Carlos Pace",
+      "circuitZh": "英特拉格斯赛道",
+      "date": "2026-11-08",
+      "grid": 21,
+      "finish": 2,
+      "points": 18,
+      "tag": "第 21 位起步",
+      "tagEn": "P21 → P2",
+      "headline": "受罚到第 21 位，在第 5 圈就已经追到第 7",
+      "dilemma": "因为超出动力单元配额，他带着罚退从第 21 位发车。赛道先是湿地，中途变干，最后三分之一又下起雨，所有人被迫再进一次站换半雨胎。这是一场没有正确答案的比赛。",
+      "execution": "他把比赛分成三段来跑：第 5 圈已经来到第 7，半程时升到第 2，之后在干湿交替里守住位置，最终收获 P2。诺里斯在两种条件下都更快，赢了他 14 秒，但这一站真正被记住的，是那 19 次超越。",
+      "takeaway": "当规则把你按到最后一位，唯一还留着的东西是「每一圈都可以比上一圈更快」这件事。",
+      "metrics": [
+        { "label": "发车位", "value": "P21" },
+        { "label": "完赛", "value": "P2" },
+        { "label": "净提升", "value": "+19" },
+        { "label": "第 5 圈位置", "value": "P7" }
+      ]
+    },
+    {
+      "id": "las-vegas-2026",
+      "round": 21,
+      "chapter": "dominance",
+      "gp": "拉斯维加斯大奖赛",
+      "gpEn": "Las Vegas Grand Prix",
+      "circuit": "Las Vegas Strip Circuit",
+      "circuitZh": "拉斯维加斯大道赛道",
+      "date": "2026-11-22",
+      "grid": 1,
+      "finish": 1,
+      "points": 25,
+      "tag": "35 次易主",
+      "tagEn": "35 LEAD CHANGES",
+      "headline": "一场领跑位置换了 35 次的比赛，最后 3 圈才分出来",
+      "dilemma": "安东内利跑出最快排位圈，但因为动力单元罚退 5 位，杆位落到了他手里。拉斯维加斯的长直道让尾流效应变得极强，领先几乎变成一种负担：整个比赛一共出现 35 次领先易主、352 次超越。",
+      "execution": "他在前段与拉塞尔、哈贾尔反复交换位置，后半程又加入诺里斯和安东内利的混战。拉塞尔在还剩 3 圈时锁死冲出赛道，安东内利在倒数第二圈因为电量部署问题掉到第四。他留在最前面，以 0.639 秒的优势赢下这场消耗战。",
+      "takeaway": "混乱里最难的不是超车，是决定什么时候不超。把位置留到能守住的那一圈，是另一种速度。",
+      "metrics": [
+        { "label": "发车位", "value": "P1" },
+        { "label": "完赛", "value": "P1" },
+        { "label": "领先易主", "value": "35 次" },
+        { "label": "领先亚军", "value": "+0.639s" }
+      ]
+    },
+    {
+      "id": "abu-dhabi-2026",
+      "round": 23,
+      "chapter": "dominance",
+      "gp": "阿布扎比大奖赛",
+      "gpEn": "Abu Dhabi Grand Prix",
+      "circuit": "Yas Marina Circuit",
+      "circuitZh": "亚斯码头赛道",
+      "date": "2026-12-06",
+      "grid": 4,
+      "finish": 1,
+      "points": 25,
+      "tag": "最后一圈",
+      "tagEn": "PENULTIMATE LAP",
+      "headline": "倒数第二圈，把整个赛季收在一场胜利里",
+      "dilemma": "哈贾尔拿下职业生涯首个杆位，两台迈凯伦用另类的进站策略在比赛末段跑到了一、二位，而他跟在后面，用的是一套更软、更旧、更需要管理的轮胎。要赢，就必须在轮胎撑不住之前动手。",
+      "execution": "他等到倒数第二圈，在一个足够干净的位置超越皮亚斯特里，拿下收官战胜利，并做出全场最快圈 1:27.335。安东内利以 P3 完赛，诺里斯因为切弯获利被罚 5 秒掉到第五——迈凯伦因此以 1 分之差把年度第三让给了红牛。",
+      "takeaway": "一个赛季的最后一场，和第一场一样，都只是一场比赛。能把它当成一场普通的比赛来跑，本身就是这一年的答案。",
+      "metrics": [
+        { "label": "发车位", "value": "P4" },
+        { "label": "完赛", "value": "P1" },
+        { "label": "制胜圈", "value": "Lap 57 / 58" },
+        { "label": "最快圈", "value": "1:27.335" }
+      ]
+    }
+  ],
+  "insights": [
+    {
+      "title": "4 次退赛，全部发生在赛车层面",
+      "titleEn": "FOUR RETIREMENTS",
+      "body": "中国站的机械故障、摩纳哥的可靠性问题、英国站的尾翼故障、荷兰站首圈的严重撞车。前 15 站里，他 4 次没能看到格子旗，而其中没有一次是驾驶失误。"
+    },
+    {
+      "title": "9 次从第 5 位或更后发车",
+      "titleEn": "NINE BACK-OF-GRID STARTS",
+      "body": "23 站里有 9 次发车位在第 5 位或更后，其中 3 次在第 20 位之后。这些周末里他仍然拿到 6 次领奖台，包括圣保罗从第 21 位追到 P2。"
+    },
+    {
+      "title": "后半程的 190 分",
+      "titleEn": "190 POINTS IN EIGHT ROUNDS",
+      "body": "最后 8 站他一共拿下 190 分，占全季 341 分的 55.7%；同期只有安东内利的积分更高。前半程的 151 分与后半程的 190 分，几乎就是两台不同的赛车。"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Jolpica F1 API — 2026 race results, sprint results & standings",
+      "url": "https://api.jolpi.ca/ergast/f1/2026/"
+    },
+    {
+      "label": "Wikipedia — 2026 Formula One World Championship",
+      "url": "https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship"
+    },
+    {
+      "label": "Formula 1 — 官方比赛报告与赛后文章",
+      "url": "https://www.formula1.com/en/latest"
+    }
+  ]
+}
