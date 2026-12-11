@@ -52,30 +52,32 @@ export default function Navbar() {
 
     let frame = 0;
 
-    // Resolve the section from the current reading position instead of relying
-    // on IntersectionObserver entries. Entries only fire when a target crosses
-    // a threshold, so a very tall section (2026 review is ~4000px) could be
-    // overwritten by a stale neighbour entry and never correct itself.
+    // Resolve the active section from what currently fills the viewport.
+    // A fixed reading line is fragile here: every section starts with a large
+    // top padding, so a section can own most of the screen while its top edge
+    // is still far below the line. Comparing visible height instead keeps the
+    // nav in sync with whatever the reader is actually looking at.
     const update = () => {
       frame = 0;
 
-      // Switch as soon as a section heading reaches the band right below the
-      // fixed navbar, so what the reader sees at the top of the viewport is
-      // what the nav highlights.
-      const line = Math.min(120, window.innerHeight * 0.22);
+      const viewport = window.innerHeight;
       let current = sections[0].id;
-      let currentTop = Number.NEGATIVE_INFINITY;
+      let bestVisible = -1;
 
       for (const { id, el } of sections) {
-        const top = el.getBoundingClientRect().top;
-        if (top <= line && top > currentTop) {
-          currentTop = top;
+        const rect = el.getBoundingClientRect();
+        const visible = Math.max(
+          0,
+          Math.min(rect.bottom, viewport) - Math.max(rect.top, 0),
+        );
+        if (visible > bestVisible) {
+          bestVisible = visible;
           current = id;
         }
       }
 
       const atBottom =
-        window.scrollY + window.innerHeight >=
+        window.scrollY + viewport >=
         document.documentElement.scrollHeight - 2;
 
       setActive(atBottom ? sections[sections.length - 1].id : current);
