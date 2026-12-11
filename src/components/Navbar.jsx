@@ -45,24 +45,55 @@ export default function Navbar() {
 
   useEffect(() => {
     const sections = site.nav
-      .map((item) => document.getElementById(item.id))
-      .filter(Boolean);
+      .map((item) => ({ id: item.id, el: document.getElementById(item.id) }))
+      .filter((section) => section.el);
 
-    if (!sections.length || typeof IntersectionObserver === "undefined")
-      return undefined;
+    if (!sections.length) return undefined;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      },
-      { rootMargin: "-28% 0px -58% 0px", threshold: [0, 0.15, 0.4] },
-    );
+    let frame = 0;
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    // Resolve the section from the current reading position instead of relying
+    // on IntersectionObserver entries. Entries only fire when a target crosses
+    // a threshold, so a very tall section (2026 review is ~4000px) could be
+    // overwritten by a stale neighbour entry and never correct itself.
+    const update = () => {
+      frame = 0;
+
+      // Switch as soon as a section heading reaches the band right below the
+      // fixed navbar, so what the reader sees at the top of the viewport is
+      // what the nav highlights.
+      const line = Math.min(120, window.innerHeight * 0.22);
+      let current = sections[0].id;
+      let currentTop = Number.NEGATIVE_INFINITY;
+
+      for (const { id, el } of sections) {
+        const top = el.getBoundingClientRect().top;
+        if (top <= line && top > currentTop) {
+          currentTop = top;
+          current = id;
+        }
+      }
+
+      const atBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2;
+
+      setActive(atBottom ? sections[sections.length - 1].id : current);
+    };
+
+    const schedule = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, []);
 
   useEffect(() => {
